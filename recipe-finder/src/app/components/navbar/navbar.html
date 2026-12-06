@@ -1,17 +1,20 @@
 <nav class="navbar navbar-expand-md">
     <div class="container">
-        <a class="navbar-brand" routerLink="/">Recipe Finder</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-            aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <a class="navbar-brand" routerLink="/" (click)="close()">
+            <img src="recipeIcon.png" alt="" class="brand-icon" />
+            <span>Recipe Finder</span>
+        </a>
+        <button class="navbar-toggler" type="button" (click)="toggle()"
+            aria-controls="mainNav" [attr.aria-expanded]="open()" aria-label="Toggle navigation">
         <span class="navbar-toggle-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="mainNav">
+        <div class="collapse navbar-collapse" [class.show]="open()" id="mainNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Search</a>
+                    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="close()">Search</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/categories" routerLinkActive="active">Categories</a>
+                    <a class="nav-link" routerLink="/categories" routerLinkActive="active" (click)="close()">Categories</a>
                 </li>
             </ul>
         </div>

@@ -1,0 +1,75 @@
+.navbar {
+  background: var(--rf-surface);
+  border-bottom: 1px solid var(--rf-border);
+  box-shadow: 0 2px 8px rgba(43, 36, 32, 0.04);
+  padding-block: 0.75rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--rf-primary);
+}
+
+.navbar-brand:hover {
+  color: var(--rf-primary-dark);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.nav-link {
+  color: var(--rf-text-muted);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem !important;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--rf-primary);
+  background: var(--rf-surface-strong);
+}
+
+.nav-link.active {
+  color: var(--rf-primary);
+  background: rgba(226, 87, 43, 0.12);
+}
+
+/* Custom hamburger (Bootstrap JS is not loaded) */
+.navbar-toggler {
+  border: 1.5px solid var(--rf-border);
+  border-radius: 10px;
+  padding: 0.35rem 0.6rem;
+}
+
+.navbar-toggle-icon,
+.navbar-toggle-icon::before,
+.navbar-toggle-icon::after {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: var(--rf-primary);
+  border-radius: 2px;
+  content: '';
+}
+
+.navbar-toggle-icon {
+  position: relative;
+}
+
+.navbar-toggle-icon::before {
+  position: absolute;
+  top: -7px;
+}
+
+.navbar-toggle-icon::after {
+  position: absolute;
+  top: 7px;
+}

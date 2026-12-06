@@ -1,0 +1,13 @@
+.search-form {
+  max-width: 560px;
+}
+
+@media (max-width: 575.98px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form .btn {
+    width: 100%;
+  }
+}

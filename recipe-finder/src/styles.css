@@ -1,1 +1,180 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Recipe Finder theme ===== */
+
+:root {
+  /* Color scheme */
+  --rf-primary: #e2572b;        /* terracotta / tomato */
+  --rf-primary-dark: #bc431d;
+  --rf-accent: #4f7a4f;         /* sage green */
+  --rf-bg: #fbf6ef;             /* warm cream */
+  --rf-surface: #ffffff;
+  --rf-surface-strong: #f4ebdd;
+  --rf-text: #2b2420;           /* deep charcoal-brown */
+  --rf-text-muted: #6f6257;
+  --rf-border: #e7dccb;
+  --rf-focus: #1d6fb8;
+
+  --rf-radius: 14px;
+  --rf-shadow: 0 6px 18px rgba(43, 36, 32, 0.08);
+  --rf-shadow-hover: 0 12px 28px rgba(226, 87, 43, 0.18);
+
+  --rf-font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --rf-font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font-body);
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: var(--rf-font-head);
+  font-weight: 600;
+  color: var(--rf-text);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.25rem;
+}
+
+.lede {
+  color: var(--rf-text-muted);
+  font-size: 1.05rem;
+}
+
+a {
+  color: var(--rf-primary);
+}
+
+a:hover {
+  color: var(--rf-primary-dark);
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  --bs-btn-bg: var(--rf-primary);
+  --bs-btn-border-color: var(--rf-primary);
+  --bs-btn-hover-bg: var(--rf-primary-dark);
+  --bs-btn-hover-border-color: var(--rf-primary-dark);
+  --bs-btn-active-bg: var(--rf-primary-dark);
+  --bs-btn-active-border-color: var(--rf-primary-dark);
+  --bs-btn-focus-shadow-rgb: 226, 87, 43;
+  font-weight: 700;
+  border-radius: var(--rf-radius);
+  padding-inline: 1.4rem;
+}
+
+.btn-link {
+  color: var(--rf-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-link:hover {
+  color: var(--rf-primary-dark);
+}
+
+/* ===== Form controls ===== */
+.form-control {
+  border-radius: var(--rf-radius);
+  border: 1.5px solid var(--rf-border);
+  background: var(--rf-surface);
+  padding: 0.6rem 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--rf-primary);
+  box-shadow: 0 0 0 0.2rem rgba(226, 87, 43, 0.2);
+}
+
+/* ===== Alerts ===== */
+.alert {
+  border-radius: var(--rf-radius);
+  border: none;
+  box-shadow: var(--rf-shadow);
+}
+
+/* ===== Recipe cards (reused component) ===== */
+app-recipe-card .card {
+  border: 1px solid var(--rf-border);
+  border-radius: var(--rf-radius);
+  background: var(--rf-surface);
+  overflow: hidden;
+  box-shadow: var(--rf-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+app-recipe-card .card:hover,
+app-recipe-card .card:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: var(--rf-shadow-hover);
+}
+
+app-recipe-card .card-img-top {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+app-recipe-card .card-title {
+  font-family: var(--rf-font-head);
+  color: var(--rf-text);
+  margin: 0;
+}
+
+/* ===== Accessibility: skip link + focus ===== */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--rf-primary);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 var(--rf-radius) 0;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rf-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,26 @@
+.site-footer {
+  margin-top: auto;
+  padding: 1.5rem 0;
+  background: var(--rf-surface-strong);
+  border-top: 1px solid var(--rf-border);
+  color: var(--rf-text-muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--rf-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
+}
+
+.footer-fine {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

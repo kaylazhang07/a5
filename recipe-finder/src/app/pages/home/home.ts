@@ -12,19 +12,31 @@ import { RecipeCard } from '../../components/recipe-card/recipe-card';
 })
 export class Home {
   private api = inject(MealApi);
-  query = ''; 
+  query = '';
   meals = signal<Meal[]>([]);
   searched = signal(false);
   loading = signal(false);
+  error = signal(false);
+  lastQuery = signal('');
 
   search(){
-    const q = this.query.trimEnd();
-    if (!q) return; 
+    const q = this.query.trim();
+    if (!q) return;
     this.loading.set(true);
-    this.api.searchByName(q).subscribe(results => {
-      this.meals.set(results);
-      this.searched.set(true);
-      this.loading.set(false);
-    })
+    this.error.set(false);
+    this.lastQuery.set(q);
+    this.api.searchByName(q).subscribe({
+      next: results => {
+        this.meals.set(results);
+        this.searched.set(true);
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set(true);
+        this.loading.set(false);
+        this.searched.set(true);
+        this.meals.set([]);
+      },
+    });
   }
 }

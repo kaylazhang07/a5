@@ -1,1 +1,64 @@
-<p>categories works!</p>
+<h1>Browse by category</h1>
+
+@if (loadingCategories()) {
+  <p role="status">Loading categories…</p>
+}
+
+@if (categoriesError()) {
+  <div class="alert alert-danger" role="alert">
+    Sorry, we couldn't load the categories right now. Please check your connection and try again.
+  </div>
+}
+
+@if (!selected()) {
+  <p class="lede">Pick a category to see every recipe in it.</p>
+  <div class="row g-4">
+    @for (cat of categories(); track cat.idCategory) {
+      <div class="col-12 col-sm-6 col-lg-4">
+        <button type="button" class="category-tile w-100 text-start" (click)="selectCategory(cat.strCategory)">
+          <img [src]="cat.strCategoryThumb" class="category-tile-img" [alt]="cat.strCategory + ' category'" />
+          <span class="category-tile-body">
+            <span class="category-tile-title">{{ cat.strCategory }}</span>
+          </span>
+        </button>
+      </div>
+    }
+  </div>
+}
+
+@if (selected(); as name) {
+  <div class="category-header">
+    <button type="button" class="btn btn-link back-link" (click)="clearSelection()">
+      &larr; All categories
+    </button>
+    <h2 class="mt-2">{{ name }}</h2>
+  </div>
+
+  @if (loadingMeals()) {
+    <p role="status">Loading {{ name }} recipes…</p>
+  }
+
+  @if (mealsError()) {
+    <div class="alert alert-danger" role="alert">
+      Sorry, we couldn't load recipes for {{ name }}. Please try again.
+    </div>
+  }
+
+  <p class="visually-hidden" role="status" aria-live="polite">
+    @if (!loadingMeals() && !mealsError()) {
+      {{ meals().length }} {{ meals().length === 1 ? 'recipe' : 'recipes' }} found in {{ name }}
+    }
+  </p>
+
+  @if (!loadingMeals() && !mealsError() && meals().length === 0) {
+    <p>No recipes found in this category.</p>
+  }
+
+  <div class="row g-4">
+    @for (meal of meals(); track meal.idMeal) {
+      <div class="col-12 col-sm-6 col-lg-4">
+        <app-recipe-card [meal]="meal" />
+      </div>
+    }
+  </div>
+}
