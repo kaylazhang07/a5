@@ -48,5 +48,15 @@
 .instructions {
   line-height: 1.75;
   max-width: 70ch;
-  white-space: pre-line;
+  padding-left: 1.25rem;
+}
+
+.instructions li{
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.instructions li::marker{
+  color: var(--rf-accent);
+  font-weight: 700;
 }
