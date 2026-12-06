@@ -1,1 +1,22 @@
-<p>recipe-detail works!</p>
+<a routerLink="/">&larr; Back to search</a>
+@if (meal(); as m){
+    <h1 class="mt-3">{{ m.strMeal}}</h1>
+    <p> {{ m.strCategory }} - {{ m.strArea}}</p>
+    <div class="row g-4">
+        <div class="col-12 col-md-5">
+            <img [src]="m.strMealThumb" class="img-fluid rounded" [alt]="'Photo of ' + m.strMeal" />
+        </div>
+        <div class="col-12 col-md-7">
+            <h2>Ingredients</h2>
+            <ul>
+                @for (item of ingredients(); track $index){
+                    <li>{{ item}}</li>
+                }
+            </ul>
+        </div>
+    </div>
+    <h2 class="mt-4">Instructions</h2>
+    <p class="instructions">{{ m.strInstructions }}</p>
+} @else{
+    <p>Loading recipe...</p>
+}
