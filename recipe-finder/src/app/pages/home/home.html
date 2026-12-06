@@ -1,1 +1,22 @@
-<p>home works!</p>
+<h1>Find a recipe</h1>
+<form class="d-flex gap-2 my-3" role="search" (ngSubmit)="search()">
+    <label for="search" class="visually-hidden">Search recipes by name</label>
+    <input id="search" name="search" class="form-control" [(ngModel)]="query" placeholder="Try chicken, pasta, soup" />
+    <button class="btn btn-primary" type="submit">Search</button>
+</form>
+
+@if(loading()){
+    <p>Loading...</p>
+}
+
+@if (searched() && !loading() &&meals().length === 0){
+    <p>No recipes found. Try another word.</p>
+}
+
+<div class="row g-4">
+    @for (meal of meals(); track meal.idMeal){
+        <div class="col-12 col-sm-6 col-lg-4">
+            <app-recipe-card [meal]="meal" />
+        </div>
+    }
+</div>
