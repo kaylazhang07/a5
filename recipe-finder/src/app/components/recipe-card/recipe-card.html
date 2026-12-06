@@ -1,1 +1,6 @@
-<p>recipe-card works!</p>
+<a class="card h-100 text-decoration-none" [routerLink]="['/recipe', meal().idMeal]">
+    <img [src]="meal().strMealThumb" class="card-img-top" [alt]="'Photo of ' + meal().strMeal" />
+    <div class="card-body">
+        <h3 class="card-title h5">{{meal().strMeal}}</h3>
+    </div>
+</a>

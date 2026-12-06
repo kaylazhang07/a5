@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Meal } from '../../models/meal';
 
 @Component({
-  imports: [],
   selector: 'app-recipe-card',
+  imports: [RouterLink],
   styleUrl: './recipe-card.css',
   templateUrl: './recipe-card.html',
 })
-export class RecipeCard {}
+export class RecipeCard {
+  meal = input.required<Meal>();
+}
